@@ -54,6 +54,7 @@ const Contact = () => {
   }, []);
 
   const socialLinks = [
+    { label: "Portfolio", href: config.contact.website },
     { label: "Github", href: config.contact.github },
     { label: "Linkedin", href: config.contact.linkedin },
     { label: "Twitter", href: config.contact.twitter },

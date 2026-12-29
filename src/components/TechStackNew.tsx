@@ -9,8 +9,8 @@ interface TechItem {
 }
 
 const iconProps = {
-  width: 28,
-  height: 28,
+  width: 26,
+  height: 26,
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
@@ -20,11 +20,10 @@ const iconProps = {
   "aria-hidden": true,
 };
 
-// Inverted pyramid spotlighting Suraj's AI, Agents, MCP, NLP/OCR & Vision stack
-// above languages, web/bot platforms, databases, CS fundamentals, and tools.
-// Row sizes: 9 -> 8 -> 7 -> 5 -> 4 (33 items total, 100% self-contained inline SVGs).
+// Inverted pyramid covering every skill from Suraj's resume, About, and 7 projects.
+// Row sizes: 9 -> 8 -> 7 -> 6 -> 5 -> 4 (39 items total, self-contained inline SVGs).
 const techStack: TechItem[][] = [
-  // Row 1 (9) - AI, Agents, MCP, NLP & OCR
+  // Row 1 (9) - AI Agents, MCP & LLM Tooling
   [
     {
       name: "AI Automations",
@@ -110,18 +109,20 @@ const techStack: TechItem[][] = [
       ),
     },
     {
-      name: "NLP",
-      url: "https://en.wikipedia.org/wiki/Natural_language_processing",
+      name: "Hugging Face",
+      url: "https://huggingface.co",
       svg: (
         <svg {...iconProps}>
-          <path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" />
-          <path d="M8 9h8M8 12.5h5" />
+          <circle cx="12" cy="12" r="8.5" />
+          <circle cx="9.2" cy="10.2" r="1" fill="currentColor" stroke="none" />
+          <circle cx="14.8" cy="10.2" r="1" fill="currentColor" stroke="none" />
+          <path d="M8.5 14a4 4 0 0 0 7 0" />
         </svg>
       ),
     },
     {
-      name: "OCR",
-      url: "https://en.wikipedia.org/wiki/Optical_character_recognition",
+      name: "TrOCR / BERT",
+      url: "https://huggingface.co/docs/transformers",
       svg: (
         <svg {...iconProps}>
           <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
@@ -130,8 +131,29 @@ const techStack: TechItem[][] = [
       ),
     },
   ],
-  // Row 2 (8) - Vision, ML & Languages
+  // Row 2 (8) - ML, NLP & Computer Vision
   [
+    {
+      name: "PyTorch",
+      url: "https://pytorch.org",
+      svg: (
+        <svg {...iconProps}>
+          <path d="M15.2 6.8A6 6 0 1 1 7.8 8L12 3.8l2 2" />
+          <circle cx="14.2" cy="7.8" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      ),
+    },
+    {
+      name: "scikit-learn",
+      url: "https://scikit-learn.org",
+      svg: (
+        <svg {...iconProps}>
+          <circle cx="9" cy="14" r="5" />
+          <circle cx="16.5" cy="9" r="3.5" />
+          <path d="M7 14l1.5 1.5L11.5 12" />
+        </svg>
+      ),
+    },
     {
       name: "OpenCV",
       url: "https://opencv.org",
@@ -154,6 +176,26 @@ const techStack: TechItem[][] = [
       ),
     },
     {
+      name: "NLP",
+      url: "https://en.wikipedia.org/wiki/Natural_language_processing",
+      svg: (
+        <svg {...iconProps}>
+          <path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" />
+          <path d="M8 9h8M8 12.5h5" />
+        </svg>
+      ),
+    },
+    {
+      name: "OCR",
+      url: "https://en.wikipedia.org/wiki/Optical_character_recognition",
+      svg: (
+        <svg {...iconProps}>
+          <rect x="4" y="4" width="16" height="16" rx="2.5" strokeDasharray="4 3" />
+          <path d="M8 9h8M8 12h6M8 15h4" />
+        </svg>
+      ),
+    },
+    {
       name: "RL & A*",
       url: "https://en.wikipedia.org/wiki/A*_search_algorithm",
       svg: (
@@ -166,12 +208,37 @@ const techStack: TechItem[][] = [
       ),
     },
     {
+      name: "Jupyter",
+      url: "https://jupyter.org",
+      svg: (
+        <svg {...iconProps}>
+          <path d="M5 9.5a8.5 5 0 0 1 14 0M19 14.5a8.5 5 0 0 1-14 0" />
+          <circle cx="6.5" cy="5.5" r="1.4" />
+          <circle cx="17.5" cy="18.5" r="1.4" />
+          <circle cx="19" cy="6" r="1" />
+        </svg>
+      ),
+    },
+  ],
+  // Row 3 (7) - Languages
+  [
+    {
       name: "Python",
       url: "https://python.org",
       svg: (
         <svg {...iconProps}>
           <path d="M12 3c-3 0-3 1.5-3 3v2h6v1H7c-2 0-4 1.3-4 4s1.6 4 3.5 4H8v-2c0-2 1.6-3.5 3.5-3.5H15c1.7 0 3-1.3 3-3V6c0-1.8-1.5-3-6-3z" />
           <path d="M12 21c3 0 3-1.5 3-3v-2H9v-1h8c2 0 4-1.3 4-4s-1.6-4-3.5-4H16v2c0 2-1.6 3.5-3.5 3.5H9c-1.7 0-3 1.3-3 3V18c0 1.8 1.5 3 6 3z" />
+        </svg>
+      ),
+    },
+    {
+      name: "Java",
+      url: "https://www.java.com",
+      svg: (
+        <svg {...iconProps}>
+          <path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4z" />
+          <path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 6.5c0-1 1-1.5 1-2.5M12 6.5c0-1 1-1.5 1-2.5M4 21h14" />
         </svg>
       ),
     },
@@ -196,16 +263,6 @@ const techStack: TechItem[][] = [
       ),
     },
     {
-      name: "Java",
-      url: "https://www.java.com",
-      svg: (
-        <svg {...iconProps}>
-          <path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4z" />
-          <path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 6.5c0-1 1-1.5 1-2.5M12 6.5c0-1 1-1.5 1-2.5M4 21h14" />
-        </svg>
-      ),
-    },
-    {
       name: "SQL",
       url: "https://en.wikipedia.org/wiki/SQL",
       svg: (
@@ -216,9 +273,6 @@ const techStack: TechItem[][] = [
         </svg>
       ),
     },
-  ],
-  // Row 3 (7) - Web & Bots
-  [
     {
       name: "JavaScript",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
@@ -239,6 +293,9 @@ const techStack: TechItem[][] = [
         </svg>
       ),
     },
+  ],
+  // Row 4 (6) - Web & Backend
+  [
     {
       name: "React",
       url: "https://react.dev",
@@ -272,14 +329,41 @@ const techStack: TechItem[][] = [
       ),
     },
     {
-      name: "HTML / CSS",
-      url: "https://developer.mozilla.org/en-US/docs/Web",
+      name: "Node.js",
+      url: "https://nodejs.org",
       svg: (
         <svg {...iconProps}>
-          <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
+          <path d="M12 2.5l8 4.6v9.8l-8 4.6-8-4.6V7.1l8-4.6z" />
+          <path d="M9.5 14.5v-5l5 5v-5" />
         </svg>
       ),
     },
+    {
+      name: "Flask",
+      url: "https://flask.palletsprojects.com",
+      svg: (
+        <svg {...iconProps}>
+          <path d="M9 3h6M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3" />
+          <path d="M7.5 15h9" />
+        </svg>
+      ),
+    },
+    {
+      name: "REST APIs",
+      url: "https://en.wikipedia.org/wiki/REST",
+      svg: (
+        <svg {...iconProps}>
+          <rect x="3" y="4" width="18" height="6" rx="1.5" />
+          <rect x="3" y="14" width="18" height="6" rx="1.5" />
+          <circle cx="7" cy="7" r="0.9" fill="currentColor" stroke="none" />
+          <circle cx="7" cy="17" r="0.9" fill="currentColor" stroke="none" />
+          <path d="M11 7h6M11 17h6" />
+        </svg>
+      ),
+    },
+  ],
+  // Row 5 (5) - Bots, Data & Infra
+  [
     {
       name: "Discord.py",
       url: "https://discordpy.readthedocs.io",
@@ -291,9 +375,6 @@ const techStack: TechItem[][] = [
         </svg>
       ),
     },
-  ],
-  // Row 4 (5) - Automation, DB & APIs
-  [
     {
       name: "Telegram Bots",
       url: "https://core.telegram.org/bots",
@@ -314,45 +395,33 @@ const techStack: TechItem[][] = [
       ),
     },
     {
-      name: "REST APIs",
-      url: "https://en.wikipedia.org/wiki/REST",
+      name: "Docker",
+      url: "https://www.docker.com",
       svg: (
         <svg {...iconProps}>
-          <rect x="3" y="4" width="18" height="6" rx="1.5" />
-          <rect x="3" y="14" width="18" height="6" rx="1.5" />
-          <circle cx="7" cy="7" r="0.9" fill="currentColor" stroke="none" />
-          <circle cx="7" cy="17" r="0.9" fill="currentColor" stroke="none" />
-          <path d="M11 7h6M11 17h6" />
+          <path d="M3 13h15.5c1.5 0 2.5-.8 2.8-2-1-.5-2-.4-2.5.1-.3-1-1-1.6-1.8-1.8-.6.8-.6 1.7-.4 2.4H3v1.3z" />
+          <path d="M4 13v2.5a4.5 4.5 0 0 0 4.5 4.5h4A6.5 6.5 0 0 0 19 13.5" />
+          <rect x="5" y="9" width="3" height="3" />
+          <rect x="9" y="9" width="3" height="3" />
+          <rect x="13" y="9" width="3" height="3" />
+          <rect x="9" y="5.5" width="3" height="3" />
         </svg>
       ),
     },
     {
-      name: "Jupyter",
-      url: "https://jupyter.org",
+      name: "HTML / CSS",
+      url: "https://developer.mozilla.org/en-US/docs/Web",
       svg: (
         <svg {...iconProps}>
-          <path d="M5 9.5a8.5 5 0 0 1 14 0M19 14.5a8.5 5 0 0 1-14 0" />
-          <circle cx="6.5" cy="5.5" r="1.4" />
-          <circle cx="17.5" cy="18.5" r="1.4" />
-          <circle cx="19" cy="6" r="1" />
-        </svg>
-      ),
-    },
-    {
-      name: "DBMS",
-      url: "https://en.wikipedia.org/wiki/Database",
-      svg: (
-        <svg {...iconProps}>
-          <rect x="3" y="4" width="18" height="16" rx="2" />
-          <path d="M3 9h18M9 9v11M15 9v11M3 14.5h18" />
+          <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
         </svg>
       ),
     },
   ],
-  // Row 5 (4) - CS Core & Tools
+  // Row 6 (4) - CS Core & Dev Tools
   [
     {
-      name: "DSA",
+      name: "DSA & Math",
       url: "https://en.wikipedia.org/wiki/Data_structure",
       svg: (
         <svg {...iconProps}>
@@ -365,7 +434,7 @@ const techStack: TechItem[][] = [
       ),
     },
     {
-      name: "OOP",
+      name: "OOP & DBMS",
       url: "https://en.wikipedia.org/wiki/Object-oriented_programming",
       svg: (
         <svg {...iconProps}>
@@ -438,7 +507,7 @@ const TechStackNew = () => {
       <div className="techstack-content">
         <h2>Tech Stack</h2>
         <p className="techstack-subtitle">
-          AI agents, automation &amp; computer vision backed by full-stack and CS foundations
+          Applied AI, MCP &amp; automation backed by full-stack engineering and CS foundations
         </p>
 
         <div className="techstack-pyramid">

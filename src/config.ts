@@ -12,10 +12,10 @@ export const config = {
         description: "21-year-old Computer Science student at Swami Ramanand Teerth Marathwada University building with AI Automations, Claude, Codex, Antigravity, Python, C, Java, and AI/ML fundamentals."
     },
     social: {
-        github: "",
-        email: "",
-        location: "Maharashtra, India",
-        education: "Swami Ramanand Teerth Marathwada University"
+        github: "surajkhadkeofficial",
+        email: "surajkhadke777@gmail.com",
+        location: "Latur, Maharashtra, India",
+        education: "COCSIT, Latur | Swami Ramanand Teerth Marathwada University"
     },
     about: {
         title: "About Me",
@@ -84,17 +84,17 @@ export const config = {
         },
         {
             position: "Computer Science",
-            company: "Swami Ramanand Teerth Marathwada University",
+            company: "COCSIT, Latur • Swami Ramanand Teerth Marathwada University",
             period: "EDU",
-            location: "Maharashtra, India",
-            description: "Pursuing Computer Science studies with a strong academic base in C, Python, and Java alongside algorithms, discrete mathematics, and data structures.",
+            location: "Latur, Maharashtra, India",
+            description: "Pursuing Computer Science studies with a strong academic base in Data Structures & Algorithms, Discrete Mathematics, Object-Oriented Programming, and DBMS.",
             responsibilities: [
-                "Mastering core languages: C, Python, and Java",
+                "Mastering core languages: Python, Java, C, C++, and SQL",
                 "Building strong fundamentals in Data Structures & Algorithms",
-                "Studying Discrete Mathematics and computational thinking",
-                "Connecting classroom theory with AI and software projects"
+                "Studying Discrete Mathematics, OOP, and DBMS",
+                "Connecting coursework theory with applied AI and backend projects"
             ],
-            technologies: ["C", "Python", "Java", "DSA", "Algorithms", "Discrete Math"]
+            technologies: ["Python", "Java", "C", "C++", "SQL", "DSA", "Discrete Math", "OOP", "DBMS"]
         },
         {
             position: "Entrepreneurial Vision",
@@ -126,7 +126,7 @@ export const config = {
             id: 2,
             title: "Automated Job Discovery & Alert Platform",
             category: "Automation / Community",
-            technologies: "Python, Web Scraping, Automation, WhatsApp, Telegram, APIs",
+            technologies: "Python, SQLite, Node.js, Docker, WhatsApp, Telegram, APIs",
             highlights: "Multi-source aggregation, automated alerts and scaling delivery to 10,000+ members.",
             image: "/images/projects/job-discovery-platform.svg",
             description: "An automated job aggregation system that collects government and technology job listings from multiple sources, including LinkedIn and Naukri. Delivers opportunities to a community of 10,000+ members through WhatsApp and Telegram.",
@@ -136,7 +136,7 @@ export const config = {
             id: 3,
             title: "AI-Powered Answer Sheet Evaluator",
             category: "AI / NLP & OCR",
-            technologies: "Python, OCR, NLP, Semantic Similarity, Machine Learning",
+            technologies: "Python, OpenCV, TrOCR, BERT, OCR, NLP",
             highlights: "Handwritten text recognition, semantic grading, evaluation consistency and exam automation.",
             image: "/images/projects/answer-sheet-evaluator.svg",
             description: "An intelligent evaluation system designed to reduce human errors and inconsistencies in university examinations. Uses OCR, NLP and semantic similarity models to analyze handwritten answers and automate grading.",
@@ -147,9 +147,9 @@ export const config = {
             title: "Minecraft AI Agent — Baritone+",
             category: "AI Agent / Pathfinding",
             technologies: "Java, Baritone, A* Pathfinding, Reinforcement Learning, AI Agents",
-            highlights: "Autonomous navigation, automated construction, pathfinding algorithms and adaptive RL.",
+            highlights: "Autonomous navigation, schematic building, pathfinding algorithms and adaptive RL.",
             image: "/images/projects/minecraft-baritone-plus.svg",
-            description: "An autonomous Minecraft agent built on Baritone, using A* pathfinding for intelligent navigation and automated construction. Explores reinforcement learning for adaptive combat and building strategies.",
+            description: "An autonomous Minecraft agent built on Baritone with schematic building controls, using A* pathfinding for intelligent navigation and automated construction. Explores reinforcement learning for adaptive combat and building strategies.",
             link: ""
         },
         {
@@ -169,7 +169,7 @@ export const config = {
             technologies: "Python, OpenCV, NumPy, Jupyter Notebook",
             highlights: "Computer vision, image processing, mathematical algorithms and real-time video analysis.",
             image: "/images/projects/lane-detection.jpg",
-            description: "A computer vision system that identifies road lanes in real-time video streams using OpenCV. Implements Canny edge detection, Hough Transform and temporal smoothing for stable lane tracking.",
+            description: "A computer vision system that identifies road lanes in real-time video streams using OpenCV. Implements HSL color filtering, Canny edge detection, Hough Transform and temporal smoothing for stable lane tracking.",
             link: ""
         },
         {
@@ -185,50 +185,52 @@ export const config = {
     ],
     // Add your real links below when ready (empty strings are safely hidden in the UI).
     contact: {
-        email: "",
-        github: "",
-        linkedin: "",
+        email: "surajkhadke777@gmail.com",
+        github: "https://github.com/surajkhadkeofficial",
+        linkedin: "https://www.linkedin.com/in/surajkhadke",
         twitter: "",
         facebook: "",
-        instagram: "",
+        instagram: "https://www.instagram.com/surajkhadke.dev",
+        website: "https://surajkhadke.dev",
         resume: ""
     },
     skills: {
         develop: {
             title: "AI & AUTOMATION",
-            description: "AI agents, MCP, NLP/OCR & computer vision",
-            details: "Building autonomous AI agents, MCP-powered workflows, OCR/NLP evaluators, reinforcement-learning pathfinders, and OpenCV vision pipelines using Claude Code, OpenAI Codex, and Google Antigravity.",
+            description: "Applied AI, MCP, ML/NLP & computer vision",
+            details: "Building autonomous AI agents, MCP workflows, TrOCR/BERT exam evaluators, RL pathfinders, and OpenCV vision systems using PyTorch, scikit-learn, Hugging Face Transformers, Claude Code, OpenAI Codex, and Google Antigravity.",
             tools: [
                 "AI Automations",
                 "Claude Code",
                 "OpenAI Codex",
-                "Google Antigravity",
-                "AI Agents",
-                "MCP Tools",
-                "LLMs & APIs",
-                "OCR & NLP",
+                "Antigravity",
+                "MCP",
+                "PyTorch",
+                "scikit-learn",
+                "Transformers",
+                "TrOCR / BERT",
                 "OpenCV",
-                "NumPy",
-                "RL & A*"
+                "NLP & OCR",
+                "NumPy"
             ]
         },
         design: {
             title: "FULL-STACK & CS",
-            description: "Bots, web apps, databases & core CS",
-            details: "Engineering Discord/Telegram automation platforms, SQLite/SQL ledgers, and responsive React + TypeScript web apps grounded in DSA, OOP, DBMS, Python, C, C++, and Java.",
+            description: "Backend systems, web apps & core CS",
+            details: "Engineering Flask/Node.js APIs, Discord & Telegram automation platforms, SQLite/SQL databases, Dockerized services, and React + TypeScript web apps grounded in DSA, Discrete Math, OOP, and DBMS.",
             tools: [
                 "Python",
-                "C / C++",
                 "Java",
+                "C / C++",
                 "SQL / SQLite",
-                "Discord.py",
-                "Telegram Bots",
+                "Flask",
+                "Node.js",
+                "Docker",
                 "React",
                 "TypeScript",
                 "Tailwind CSS",
-                "Vite",
-                "DSA",
-                "OOP & DBMS"
+                "Discord.py",
+                "DSA & DBMS"
             ]
         }
     }
