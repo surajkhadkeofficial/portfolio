@@ -1,4 +1,5 @@
 import {
+  FaEnvelope,
   FaGithub,
   FaInstagram,
   FaLinkedinIn,
@@ -69,10 +70,16 @@ const SocialIcons = () => {
   }, []);
 
   const items = [
-    { href: config.contact.github, label: "GitHub", icon: <FaGithub /> },
-    { href: config.contact.linkedin, label: "LinkedIn", icon: <FaLinkedinIn /> },
-    { href: config.contact.twitter, label: "X / Twitter", icon: <FaXTwitter /> },
-    { href: config.contact.instagram, label: "Instagram", icon: <FaInstagram /> },
+    { href: config.contact.github, label: "GitHub", icon: <FaGithub />, external: true },
+    { href: config.contact.linkedin, label: "LinkedIn", icon: <FaLinkedinIn />, external: true },
+    { href: config.contact.twitter, label: "X / Twitter", icon: <FaXTwitter />, external: true },
+    { href: config.contact.instagram, label: "Instagram", icon: <FaInstagram />, external: true },
+    {
+      href: config.contact.email ? `mailto:${config.contact.email}` : "",
+      label: "Email",
+      icon: <FaEnvelope />,
+      external: false,
+    },
   ].filter((item) => Boolean(item.href));
 
   return (
@@ -82,9 +89,10 @@ const SocialIcons = () => {
           <span key={item.label}>
             <a
               href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
               aria-label={item.label}
+              title={item.label === "Email" ? config.contact.email : item.label}
             >
               {item.icon}
             </a>

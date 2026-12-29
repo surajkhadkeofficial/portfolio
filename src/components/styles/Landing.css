@@ -92,6 +92,7 @@
   /* Force static positioning to prevent overlaps */
   .landing-info h2,
   h2.landing-info-h2,
+  .landing-h2-top,
   .landing-h2-1,
   .landing-h2-info {
     position: static !important;
@@ -99,7 +100,7 @@
     width: auto;
     margin: 0 !important;
     font-size: 20px !important;
-    line-height: 1.5 !important;
+    line-height: 1.35 !important;
     white-space: normal;
     text-align: center;
     height: auto !important;
@@ -108,15 +109,23 @@
   }
 
   /* Specific styling for the distinct parts */
-  .landing-h2-1 {
-    font-size: 24px !important;
-    color: var(--accentColor);
+  .landing-h2-top {
+    font-size: 21px !important;
+    color: #f4eeff;
     font-weight: 700;
   }
 
+  .landing-h2-1 {
+    font-size: 26px !important;
+    color: var(--accentColor);
+    font-weight: 800;
+    text-shadow: 0 0 24px rgba(194, 164, 255, 0.45);
+  }
+
   .landing-h2-info {
-    font-size: 18px !important;
-    color: rgba(255, 255, 255, 0.9);
+    font-size: 21px !important;
+    color: #f7c6ff;
+    font-weight: 700;
   }
 
   .landing-info-h2::after {
@@ -369,21 +378,31 @@
 
 .landing-info h2 {
   margin: 0;
-  margin-top: -6px;
   margin-left: 0;
   font-family: "Geist", sans-serif;
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 1.15;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.12;
   position: relative;
   display: flex;
   flex-wrap: nowrap;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
   white-space: nowrap;
 }
 
-.landing-h2-info {
+.landing-role-top {
+  color: #f4eeff;
+  text-shadow: 0 0 22px rgba(194, 164, 255, 0.28);
+}
+
+.landing-role-bottom {
+  color: #f7c6ff;
+  text-shadow: 0 0 24px rgba(251, 141, 255, 0.34);
+}
+
+.landing-h2-info,
+.landing-h2-top {
   white-space: nowrap;
 }
 
@@ -394,12 +413,13 @@
 }
 
 h2.landing-info-h2 {
-  color: #c481ff;
-  font-size: 30px;
+  color: #c2a4ff;
+  text-shadow: 0 0 30px rgba(194, 164, 255, 0.48);
+  font-size: 32px;
+  font-weight: 800;
   width: auto;
-  margin: 0;
+  margin: 2px 0;
   font-family: "Geist", sans-serif;
-  font-weight: 600;
   position: relative;
   margin-left: 0;
 }
@@ -513,14 +533,15 @@ h2.landing-info-h2 {
   }
 
   .landing-info h2 {
-    font-size: clamp(22px, 2.3vw, 40px);
-    line-height: 1.15;
-    margin-top: -2px;
+    font-size: clamp(24px, 2.35vw, 40px);
+    line-height: 1.12;
+    margin-top: 0;
+    letter-spacing: 2px;
   }
 
   h2.landing-info-h2 {
-    font-size: clamp(26px, 2.7vw, 48px);
-    line-height: 1.15;
+    font-size: clamp(30px, 3vw, 52px);
+    line-height: 1.1;
   }
 }
 
@@ -559,11 +580,11 @@ h2.landing-info-h2 {
   }
 
   .landing-info h2 {
-    font-size: 46px;
-    line-height: 1.14;
+    font-size: 44px;
+    line-height: 1.12;
   }
 
   h2.landing-info-h2 {
-    font-size: 54px;
+    font-size: 56px;
   }
 }

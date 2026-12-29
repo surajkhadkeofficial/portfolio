@@ -80,24 +80,18 @@ const Navbar = () => {
         <a href="/#" className="navbar-title" data-cursor="disable">
           {initials}
         </a>
-        {config.contact.email ? (
-          <a
-            href={`mailto:${config.contact.email}`}
-            className="navbar-connect"
-            data-cursor="disable"
-          >
-            {config.contact.email}
-          </a>
-        ) : (
-          <a
-            data-href="#contact"
-            href="#contact"
-            className="navbar-connect"
-            data-cursor="disable"
-          >
-            {config.developer.roles.secondary} • {config.developer.roles.primaryAlt} • {config.developer.roles.secondaryAlt}
-          </a>
-        )}
+        <a
+          data-href="#about"
+          href="#about"
+          className="navbar-connect"
+          data-cursor="disable"
+        >
+          <span>{config.developer.roles.secondary}</span>
+          <span className="navbar-dot" aria-hidden="true">•</span>
+          <span>{config.developer.roles.primaryAlt}</span>
+          <span className="navbar-dot" aria-hidden="true">•</span>
+          <span>{config.developer.roles.secondaryAlt}</span>
+        </a>
         <ul>
           <li>
             <a data-href="#about" href="#about">

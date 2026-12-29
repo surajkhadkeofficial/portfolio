@@ -20,12 +20,14 @@ const Landing = ({ children }: PropsWithChildren) => {
             </h1>
           </div>
           <div className="landing-info">
-            <h3>{config.developer.roles.secondary} | {config.developer.roles.secondaryAlt}</h3>
-            <h2 className="landing-info-h2">
-              <div className="landing-h2-1">{config.developer.roles.primary}</div>
+            <h2 className="landing-role-line landing-role-top">
+              <span className="landing-h2-top">{config.developer.roles.secondary}</span>
             </h2>
-            <h2>
-              <div className="landing-h2-info">{config.developer.roles.primaryAlt}</div>
+            <h2 className="landing-info-h2">
+              <div className="landing-h2-1">{config.developer.roles.primaryAlt}</div>
+            </h2>
+            <h2 className="landing-role-line landing-role-bottom">
+              <div className="landing-h2-info">{config.developer.roles.secondaryAlt}</div>
             </h2>
           </div>
           {/* Mobile photo - shows only on mobile when 3D character is hidden */}

@@ -33,12 +33,30 @@
 .navbar-connect {
   position: absolute;
   display: none;
+  align-items: center;
+  gap: 8px;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   font-size: 13px;
-  letter-spacing: 0.8px;
-  font-weight: 500;
+  letter-spacing: 1.6px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #ffffff 0%, #c2a4ff 52%, #fb8dff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+.navbar-connect:hover {
+  opacity: 0.92;
+  filter: drop-shadow(0 0 12px rgba(194, 164, 255, 0.45));
+}
+.navbar-dot {
+  font-size: 11px;
+  opacity: 0.75;
 }
 .navbar-title {
   font-weight: 700;
@@ -63,7 +81,7 @@
 }
 @media only screen and (min-width: 900px) {
   .navbar-connect {
-    display: block;
+    display: inline-flex;
   }
 }
 @media only screen and (min-width: 1200px) {
@@ -75,7 +93,8 @@
     font-size: 16px;
   }
   .navbar-connect {
-    font-size: 16px;
+    font-size: 14px;
+    letter-spacing: 2px;
   }
   .navbar-title {
     font-size: 18px;

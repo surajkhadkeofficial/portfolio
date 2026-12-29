@@ -2,9 +2,9 @@ export const config = {
     developer: {
         name: "Suraj",
         fullName: "Suraj Khadke",
-        title: "Student | AI/ML Engineer | Developer | Entrepreneur",
+        title: "Student | Developer | Entrepreneur",
         roles: {
-            primary: "AI/ML Engineer",
+            primary: "Student",
             primaryAlt: "Developer",
             secondary: "Student",
             secondaryAlt: "Entrepreneur"

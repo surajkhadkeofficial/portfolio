@@ -1,6 +1,6 @@
 # Suraj Khadke — 3D Portfolio Website
 
-Interactive 3D developer portfolio built with **React**, **TypeScript**, **Three.js / WebGL**, **GSAP**, and **Vite** for **Suraj Khadke** — *Student | AI/ML Engineer | Developer | Entrepreneur*.
+Interactive 3D developer portfolio built with **React**, **TypeScript**, **Three.js / WebGL**, **GSAP**, and **Vite** for **Suraj Khadke** — *Student | Developer | Entrepreneur*.
 
 ## Highlights
 

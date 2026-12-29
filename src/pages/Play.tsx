@@ -41,7 +41,7 @@ const SYSTEM_PROMPT = `You are the portfolio chat assistant for Suraj Khadke. Sp
 
 Profile:
 - Name: Suraj Khadke
-- Headline: Student | AI/ML Engineer | Developer | Entrepreneur
+- Headline: Student | Developer | Entrepreneur
 - Education: Computer Science student at COCSIT, Latur | Swami Ramanand Teerth Marathwada University (Latur, Maharashtra, India). Coursework: Data Structures & Algorithms, Discrete Mathematics, Object-Oriented Programming, DBMS.
 - Current AI & Automation Focus: Building AI agents, automating workflows, and developing applications using LLMs, API integrations, Model Context Protocol (MCP), Claude Code, OpenAI Codex, and Google Antigravity.
 - Technical Skills:

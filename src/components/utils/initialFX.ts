@@ -17,7 +17,7 @@ export function initialFX() {
     delay: 1,
   });
 
-  const selectors = [".landing-info h3", ".landing-intro h2", ".landing-intro h1"];
+  const selectors = [".landing-intro h2", ".landing-intro h1"];
   const elements = selectors.flatMap((selector) =>
     Array.from(document.querySelectorAll(selector))
   );
@@ -40,6 +40,24 @@ export function initialFX() {
   );
 
   const textProps = { type: "chars,lines", linesClass: "split-h2" };
+
+  const topRoleEl = document.querySelector(".landing-h2-top");
+  if (topRoleEl) {
+    const topText = new TextSplitter(topRoleEl, textProps);
+    gsap.fromTo(
+      topText.chars,
+      { opacity: 0, y: 80, filter: "blur(5px)" },
+      {
+        opacity: 1,
+        duration: 1.2,
+        filter: "blur(0px)",
+        ease: "power3.inOut",
+        y: 0,
+        stagger: 0.025,
+        delay: 0.25,
+      }
+    );
+  }
 
   const primaryRoleEl = document.querySelector(".landing-h2-1");
   if (primaryRoleEl) {
