@@ -1,17 +1,21 @@
 // Simple text splitter utility to replace GSAP SplitText
+// Uses Array.from(...) to preserve Unicode surrogate pairs (e.g., emojis)
+// and preserves <br> elements when splitting characters.
 export class TextSplitter {
   chars: Element[] = [];
   words: Element[] = [];
   lines: Element[] = [];
   elements: Element[] = [];
-  selector: string | Function;
+  selector: string;
   private originalHTML: Map<Element, string> = new Map();
 
-  constructor(target: string | Element | NodeListOf<Element> | Element[], vars?: { type?: string; linesClass?: string }) {
+  constructor(
+    target: string | Element | NodeListOf<Element> | Element[],
+    vars?: { type?: string; linesClass?: string }
+  ) {
     const type = vars?.type || "chars,words,lines";
     const linesClass = vars?.linesClass || "split-line";
 
-    // Get elements
     let elements: Element[] = [];
     if (typeof target === "string") {
       elements = Array.from(document.querySelectorAll(target));
@@ -27,11 +31,9 @@ export class TextSplitter {
     this.elements = elements;
 
     elements.forEach((element) => {
-      // Store original HTML for revert
       this.originalHTML.set(element, element.innerHTML);
 
       if (type.includes("chars") && type.includes("words")) {
-        // Split into words first, then chars
         this.splitWords(element);
         this.splitCharsFromWords(element);
       } else if (type.includes("chars")) {
@@ -46,22 +48,36 @@ export class TextSplitter {
     });
   }
 
-  private splitChars(element: Element) {
-    const text = element.textContent || "";
-    const chars = text.split("");
-    
-    element.innerHTML = chars
-      .map((char) => {
-        if (char === " ") {
-          return '<span class="split-char"> </span>';
-        }
-        if (char === "\n") {
-          return "<br>";
-        }
-        return `<span class="split-char">${char}</span>`;
-      })
-      .join("");
+  private escapeHTML(value: string): string {
+    return value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
 
+  private splitChars(element: Element) {
+    const nodes = Array.from(element.childNodes);
+    const fragments: string[] = [];
+
+    const processNode = (node: ChildNode) => {
+      if (node.nodeType === Node.ELEMENT_NODE && (node as Element).tagName === "BR") {
+        fragments.push("<br>");
+        return;
+      }
+      const raw = node.textContent || "";
+      Array.from(raw).forEach((char) => {
+        if (char === " ") {
+          fragments.push('<span class="split-char"> </span>');
+        } else if (char === "\n") {
+          fragments.push("<br>");
+        } else {
+          fragments.push(`<span class="split-char">${this.escapeHTML(char)}</span>`);
+        }
+      });
+    };
+
+    nodes.forEach(processNode);
+    element.innerHTML = fragments.join("");
     this.chars.push(...Array.from(element.querySelectorAll(".split-char")));
   }
 
@@ -72,9 +88,9 @@ export class TextSplitter {
     element.innerHTML = words
       .map((word) => {
         if (word.trim().length === 0) {
-          return word; // Preserve whitespace
+          return word;
         }
-        return `<span class="split-word">${word}</span>`;
+        return `<span class="split-word">${this.escapeHTML(word)}</span>`;
       })
       .join("");
 
@@ -85,22 +101,21 @@ export class TextSplitter {
     const words = element.querySelectorAll(".split-word");
     words.forEach((word) => {
       const text = word.textContent || "";
-      const chars = text.split("");
+      const chars = Array.from(text);
       word.innerHTML = chars
-        .map((char) => `<span class="split-char">${char}</span>`)
+        .map((char) => `<span class="split-char">${this.escapeHTML(char)}</span>`)
         .join("");
       this.chars.push(...Array.from(word.querySelectorAll(".split-char")));
     });
   }
 
   private splitLines(element: Element, linesClass: string) {
-    // Use requestAnimationFrame to ensure layout is complete
     requestAnimationFrame(() => {
       const items = element.querySelectorAll(".split-word, .split-char");
       if (items.length === 0) return;
 
       let currentLine: Element[] = [];
-      let lines: Element[][] = [];
+      const lines: Element[][] = [];
       let currentTop = 0;
 
       items.forEach((item) => {
@@ -110,7 +125,6 @@ export class TextSplitter {
         }
 
         if (Math.abs(rect.top - currentTop) > 5) {
-          // New line
           if (currentLine.length > 0) {
             lines.push([...currentLine]);
           }
@@ -125,7 +139,6 @@ export class TextSplitter {
         lines.push(currentLine);
       }
 
-      // Wrap lines
       lines.forEach((line) => {
         if (line.length === 0) return;
         const lineWrapper = document.createElement("span");
@@ -157,4 +170,3 @@ export class TextSplitter {
     this.originalHTML.clear();
   }
 }
-

@@ -9,16 +9,26 @@ const CallToAction = () => {
         <Link to="/play" className="cta-btn cta-btn-play" data-cursor="disable">
           Play With Me →
         </Link>
-        
-        <a 
-          href={config.contact.linkedin} 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="cta-btn cta-btn-hire"
-          data-cursor="disable"
-        >
-          Hire Me →
-        </a>
+
+        {config.contact.linkedin ? (
+          <a
+            href={config.contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cta-btn cta-btn-hire"
+            data-cursor="disable"
+          >
+            Connect With Me →
+          </a>
+        ) : (
+          <a
+            href="#contact"
+            className="cta-btn cta-btn-hire"
+            data-cursor="disable"
+          >
+            Connect With Me →
+          </a>
+        )}
       </div>
     </div>
   );

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b080c"/>
+      <stop offset="55%" stop-color="#140c22"/>
+      <stop offset="100%" stop-color="#0b080c"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="56%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#c2a4ff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0b080c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pathGrad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c2a4ff"/>
+      <stop offset="100%" stop-color="#fb8dff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#g1)"/>
+  <!-- Isometric voxel grid background -->
+  <g stroke="#c2a4ff" stroke-opacity="0.12" stroke-width="1.2" fill="none">
+    <path d="M180 420 L640 160 L1100 420 L640 680 Z"/>
+    <path d="M272 472 L732 212 M364 524 L824 264 M456 576 L916 316 M548 628 L1008 368"/>
+    <path d="M548 212 L1008 472 M456 264 L916 524 M364 316 L824 576 M272 368 L732 628"/>
+  </g>
+  <!-- Stepped dark voxel blocks -->
+  <g stroke="#c2a4ff" stroke-opacity="0.35" stroke-width="1.4">
+    <!-- Cube 1 (start) -->
+    <polygon points="330,435 390,401 450,435 390,469" fill="#2b1b47"/>
+    <polygon points="330,435 390,469 390,520 330,486" fill="#1a112b"/>
+    <polygon points="450,435 390,469 390,520 450,486" fill="#211638"/>
+    <!-- Cube 2 -->
+    <polygon points="450,368 510,334 570,368 510,402" fill="#2b1b47"/>
+    <polygon points="450,368 510,402 510,465 450,431" fill="#1a112b"/>
+    <polygon points="570,368 510,402 510,465 570,431" fill="#211638"/>
+    <!-- Cube 3 (tall obstacle) -->
+    <polygon points="570,305 630,271 690,305 630,339" fill="#321e52"/>
+    <polygon points="570,305 630,339 630,438 570,404" fill="#1d1230"/>
+    <polygon points="690,305 630,339 630,438 690,404" fill="#25183e"/>
+    <!-- Cube 4 -->
+    <polygon points="690,340 750,306 810,340 750,374" fill="#2b1b47"/>
+    <polygon points="690,340 750,374 750,445 690,411" fill="#1a112b"/>
+    <polygon points="810,340 750,374 750,445 810,411" fill="#211638"/>
+    <!-- Target wireframe structure (auto-build) -->
+    <g stroke="#fb8dff" stroke-width="2" stroke-dasharray="6 5" fill="#fb8dff" fill-opacity="0.1">
+      <polygon points="810,248 885,205 960,248 885,291"/>
+      <polygon points="810,248 885,291 885,375 810,332"/>
+      <polygon points="960,248 885,291 885,375 960,332"/>
+    </g>
+  </g>
+  <!-- Glowing A* shortest path trajectory -->
+  <polyline points="390,435 510,368 630,305 750,340 885,248" fill="none" stroke="url(#pathGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Search nodes -->
+  <g fill="#fb8dff">
+    <circle cx="390" cy="435" r="9" fill="#7dffb3"/>
+    <circle cx="510" cy="368" r="7" fill="#c2a4ff"/>
+    <circle cx="630" cy="305" r="7" fill="#c2a4ff"/>
+    <circle cx="750" cy="340" r="7" fill="#fb8dff"/>
+    <circle cx="885" cy="248" r="10" fill="#fb8dff"/>
+  </g>
+  <!-- HUD Badges -->
+  <g transform="translate(880,105)" font-family="ui-monospace, monospace">
+    <rect width="305" height="96" rx="18" fill="#171022" fill-opacity="0.92" stroke="#c2a4ff" stroke-opacity="0.55" stroke-width="1.8"/>
+    <circle cx="28" cy="32" r="5.5" fill="#7dffb3"/>
+    <text x="44" y="37" fill="#eae5ec" font-size="14" font-weight="600">A* PATHFINDING: OPTIMAL</text>
+    <circle cx="28" cy="66" r="5.5" fill="#fb8dff"/>
+    <text x="44" y="71" fill="#c2a4ff" font-size="13">RL STRATEGY: ADAPTIVE</text>
+  </g>
+  <g transform="translate(95,120)" font-family="ui-monospace, monospace">
+    <rect width="235" height="58" rx="14" fill="#171022" fill-opacity="0.88" stroke="#fb8dff" stroke-opacity="0.45"/>
+    <text x="117" y="34" fill="#fb8dff" font-size="15" font-weight="700" text-anchor="middle">BARITONE+ ENGINE</text>
+  </g>
+
+  <text x="95" y="78" fill="#c2a4ff" font-family="ui-monospace, monospace" font-size="17" letter-spacing="4">04 / MINECRAFT AI AGENT</text>
+  <text x="95" y="662" fill="#eae5ec" font-family="system-ui, sans-serif" font-weight="600" font-size="22" opacity="0.88">A* Navigation, Auto-Build &amp; Reinforcement Learning</text>
+</svg>

@@ -3,6 +3,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
 import Lenis from "lenis";
+import { config } from "../config";
 import "./styles/Navbar.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,56 +27,77 @@ const Navbar = () => {
     lenis.stop();
 
     // Handle smooth scroll animation frame
+    let rafId = 0;
     function raf(time: number) {
       lenis?.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     // Handle navigation links
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          if (section && lenis) {
-            const target = document.querySelector(section) as HTMLElement;
-            if (target) {
-              lenis.scrollTo(target, {
-                offset: 0,
-                duration: 1.5,
-              });
-            }
+    const links = document.querySelectorAll(".header ul a, .navbar-connect");
+    const onLinkClick = (e: Event) => {
+      if (window.innerWidth > 1024) {
+        const elem = e.currentTarget as HTMLAnchorElement;
+        const section = elem.getAttribute("data-href");
+        if (section && lenis) {
+          const target = document.querySelector(section) as HTMLElement;
+          if (target) {
+            e.preventDefault();
+            lenis.scrollTo(target, {
+              offset: 0,
+              duration: 1.5,
+            });
           }
         }
-      });
-    });
+      }
+    };
+    links.forEach((elem) => elem.addEventListener("click", onLinkClick));
 
     // Handle resize
-    window.addEventListener("resize", () => {
+    const onResize = () => {
       lenis?.resize();
-    });
+    };
+    window.addEventListener("resize", onResize);
 
     return () => {
+      cancelAnimationFrame(rafId);
+      links.forEach((elem) => elem.removeEventListener("click", onLinkClick));
+      window.removeEventListener("resize", onResize);
       lenis?.destroy();
+      lenis = null;
     };
   }, []);
+  const initials = config.developer.fullName
+    .split(" ")
+    .filter(Boolean)
+    .map((part) => part[0]?.toUpperCase())
+    .slice(0, 2)
+    .join("");
   return (
     <>
       <div className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
-          RH
+          {initials}
         </a>
-        <a
-          href="mailto:redoyanul1234@gmail.com"
-          className="navbar-connect"
-          data-cursor="disable"
-        >
-          redoyanul1234@gmail.com
-        </a>
+        {config.contact.email ? (
+          <a
+            href={`mailto:${config.contact.email}`}
+            className="navbar-connect"
+            data-cursor="disable"
+          >
+            {config.contact.email}
+          </a>
+        ) : (
+          <a
+            data-href="#contact"
+            href="#contact"
+            className="navbar-connect"
+            data-cursor="disable"
+          >
+            {config.developer.roles.secondary} • {config.developer.roles.primaryAlt} • {config.developer.roles.secondaryAlt}
+          </a>
+        )}
         <ul>
           <li>
             <a data-href="#about" href="#about">

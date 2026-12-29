@@ -8,25 +8,34 @@ class RedoxChessEngine {
   }
 
   async init() {
-    return new Promise<void>((resolve) => {
-      this.engine = new Worker('/redoxchess.js');
+    return new Promise<void>((resolve, reject) => {
+      this.engine = new Worker("/redoxchess.js");
+
+      this.engine.onerror = (err) => {
+        if (!this._isReady) {
+          reject(err);
+        }
+      };
 
       this.engine.onmessage = (event) => {
         const message = event.data;
+        if (typeof message !== "string") return;
 
-        if (message === 'readyok') {
+        if (message === "readyok") {
           this._isReady = true;
           resolve();
-        } else if (message.startsWith('bestmove')) {
-          const move = message.split(' ')[1];
-          if (this.onMoveCallback) {
-            this.onMoveCallback(move);
+        } else if (message.startsWith("bestmove")) {
+          const move = message.split(" ")[1];
+          const callback = this.onMoveCallback;
+          this.onMoveCallback = null;
+          if (callback && move && move !== "(none)") {
+            callback(move);
           }
         }
       };
 
-      this.send('uci');
-      this.send('isready');
+      this.send("uci");
+      this.send("isready");
     });
   }
 
@@ -46,14 +55,17 @@ class RedoxChessEngine {
   }
 
   stop() {
-    this.send('stop');
+    this.onMoveCallback = null;
+    this.send("stop");
   }
 
   quit() {
+    this.onMoveCallback = null;
     if (this.engine) {
-      this.send('quit');
+      this.send("quit");
       this.engine.terminate();
       this.engine = null;
+      this._isReady = false;
     }
   }
 }

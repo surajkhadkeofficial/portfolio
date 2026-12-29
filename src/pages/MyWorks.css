@@ -1,3 +1,8 @@
+/* Override body overflow for myworks page */
+body:has(.myworks-page) {
+  overflow: auto !important;
+}
+
 .myworks-page {
   min-height: 100vh;
   background-color: var(--backgroundColor);
@@ -121,6 +126,18 @@
   color: rgba(255, 255, 255, 0.75);
   line-height: 1.6;
   margin-bottom: 15px;
+}
+
+.myworks-card-highlights {
+  font-size: 13px;
+  color: rgba(234, 229, 236, 0.85);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.myworks-card-highlights span {
+  color: var(--accentColor);
+  font-weight: 500;
 }
 
 .myworks-card-tech {

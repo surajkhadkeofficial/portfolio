@@ -18,7 +18,6 @@ const Contact = () => {
       },
     });
 
-    // Animate title from bottom
     contactTimeline.fromTo(
       ".contact-section h3",
       {
@@ -33,7 +32,6 @@ const Contact = () => {
       }
     );
 
-    // Animate contact boxes with stagger from bottom
     contactTimeline.fromTo(
       ".contact-box",
       {
@@ -50,11 +48,18 @@ const Contact = () => {
       "-=0.4"
     );
 
-    // Clean up
     return () => {
       contactTimeline.kill();
     };
   }, []);
+
+  const socialLinks = [
+    { label: "Github", href: config.contact.github },
+    { label: "Linkedin", href: config.contact.linkedin },
+    { label: "Twitter", href: config.contact.twitter },
+    { label: "Facebook", href: config.contact.facebook },
+    { label: "Instagram", href: config.contact.instagram },
+  ].filter((item) => Boolean(item.href));
 
   return (
     <div className="contact-section section-container" id="contact">
@@ -64,62 +69,43 @@ const Contact = () => {
           <div className="contact-box">
             <h4>Email</h4>
             <p>
-              <a href={`mailto:${config.contact.email}`} data-cursor="disable">
-                {config.contact.email}
-              </a>
+              {config.contact.email ? (
+                <a href={`mailto:${config.contact.email}`} data-cursor="disable">
+                  {config.contact.email}
+                </a>
+              ) : (
+                <span>Available upon request</span>
+              )}
             </p>
             <h4>Location</h4>
             <p>
               <span>{config.social.location}</span>
             </p>
+            <h4>Education</h4>
+            <p>
+              <span>{config.social.education}</span>
+            </p>
           </div>
           <div className="contact-box">
             <h4>Social</h4>
-            <a
-              href={config.contact.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Github <MdArrowOutward />
-            </a>
-            <a
-              href={config.contact.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Linkedin <MdArrowOutward />
-            </a>
-            <a
-              href={config.contact.twitter}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Twitter <MdArrowOutward />
-            </a>
-            <a
-              href={config.contact.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Facebook <MdArrowOutward />
-            </a>
-            <a
-              href={config.contact.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Instagram <MdArrowOutward />
-            </a>
+            {socialLinks.length > 0 ? (
+              socialLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="disable"
+                  className="contact-social"
+                >
+                  {item.label} <MdArrowOutward />
+                </a>
+              ))
+            ) : (
+              <p>
+                <span>Open to collaboration — social links coming soon</span>
+              </p>
+            )}
           </div>
           <div className="contact-box">
             <h2>

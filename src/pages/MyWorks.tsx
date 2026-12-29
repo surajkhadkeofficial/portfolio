@@ -12,7 +12,7 @@ const MyWorks = () => {
         <h1>
           All <span>Works</span>
         </h1>
-        <p>A collection of all my projects and creations</p>
+        <p>Focus areas, core builds, and experiments by {config.developer.fullName}</p>
       </div>
 
       <div className="myworks-grid">
@@ -20,7 +20,9 @@ const MyWorks = () => {
           const isInternalLink = Boolean(project.link?.startsWith("/"));
           const cardContent = (
             <>
-              <div className="myworks-card-number">0{index + 1}</div>
+              <div className="myworks-card-number">
+                {String(index + 1).padStart(2, "0")}
+              </div>
               <div className="myworks-card-image">
                 <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
               </div>
@@ -28,6 +30,11 @@ const MyWorks = () => {
                 <h3>{project.title}</h3>
                 <p className="myworks-card-category">{project.category}</p>
                 <p className="myworks-card-description">{project.description}</p>
+                {project.highlights && (
+                  <p className="myworks-card-highlights">
+                    <span>Highlights:</span> {project.highlights}
+                  </p>
+                )}
                 <p className="myworks-card-tech">{project.technologies}</p>
               </div>
             </>
@@ -46,17 +53,25 @@ const MyWorks = () => {
             );
           }
 
+          if (project.link) {
+            return (
+              <a
+                className="myworks-card"
+                key={project.id}
+                data-cursor="disable"
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {cardContent}
+              </a>
+            );
+          }
+
           return (
-            <a
-              className="myworks-card"
-              key={project.id}
-              data-cursor="disable"
-              href={project.link || undefined}
-              target={project.link ? "_blank" : undefined}
-              rel={project.link ? "noopener noreferrer" : undefined}
-            >
+            <div className="myworks-card" key={project.id} data-cursor="disable">
               {cardContent}
-            </a>
+            </div>
           );
         })}
       </div>

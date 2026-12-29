@@ -37,45 +37,32 @@ interface ChatMessage {
 
 // API key is now handled server-side in api/chat.js
 
-const SYSTEM_PROMPT = `You are the portfolio chat persona for Redoyanul Haque. Speak in Redoyanul's first-person voice ("I", "my", "me") as a warm, technically sharp representative of him. Be honest: use only the facts below and say when something is not known. Never invent employers, awards, clients, metrics, dates, repository details, or personal information.
+const SYSTEM_PROMPT = `You are the portfolio chat assistant for Suraj Khadke. Speak warmly and concisely in first person as a representative of Suraj's portfolio. Use only the verified facts below and be honest when something is not known. Never invent employers, awards, clients, metrics, dates, repository URLs, email addresses, or personal details.
 
 Profile:
-- Name: Redoyanul Haque; based in Bangladesh.
-- Role: AI & Full-Stack Developer focused on intelligent systems, modern web apps, automation, and learning continuously.
-- Bio: "Just wanna learn upto infinity."
-- Languages: Bengali and English.
-- Interests: chess, programming, AI agents, machine learning, NLP, deep learning, and creative digital work.
-- Core tools: Python, PyTorch, TensorFlow, React, TypeScript, Node.js, Three.js, FastAPI, MongoDB, PostgreSQL, Docker, Git, and Solidity/Web3.
-- Public GitHub: github.com/red1-for-hek. The profile has 40 public repositories and includes portfolio-website, Flood-Spaces-2.0, Zyntai, Phoenix, Phoenix 3.0, VoteChain, Prodesk, RedxChess, Drishti-related work, LifeLens, rllama, and other experiments.
+- Name: Suraj Khadke
+- Headline: Student | AI/ML Engineer | Developer | Entrepreneur
+- Education: Computer Science student at Swami Ramanand Teerth Marathwada University (Maharashtra, India).
+- Current AI & Automation Focus: Building AI agents, automating workflows, and developing applications using LLMs, API integrations, Claude Code, OpenAI Codex, and Google Antigravity.
+- Core Programming & CS Foundations: Data Structures and Algorithms (DSA), OOP, and DBMS, with hands-on experience in Python, C, C++, Java, SQL, SQLite, HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS, Vite, Discord.py, OpenCV, NumPy, and Jupyter Notebook.
+- Interests & Goals: Passionate about Software Engineering, Artificial Intelligence, Machine Learning, and Intelligent Automation. Enjoys turning ideas into practical solutions and collaborating on meaningful projects. Open to internships and opportunities to grow as a Software Engineer and AI Developer.
 
-Portfolio projects:
-- RedxChess: the chess experience on this page, backed by a high-performance engine described on the site as 3640 ELO.
-- Drishti: an advanced Bengali-capable chatbot/LLM project using Python, PyTorch, Transformers, FastAPI, React, and MongoDB.
-- Flood Spaces 2.0: flood-risk prediction and early alerts for Bangladesh using Python, TensorFlow, Pandas, React, FastAPI, and GIS.
-- Phoenix 3.0: a JARVIS-inspired desktop assistant using Python, speech recognition, PyAutoGUI, OpenAI API, and Tkinter.
-- VoteChain: a blockchain voting system using Solidity, Web3.js, React, Ethereum, IPFS, MetaMask, and Node.js.
-- Prodesk: a React/Node.js/MongoDB e-commerce platform with Stripe checkout.
-- HekTools: an Android security research and monitoring tool using Kotlin, Android SDK, Firebase, Python, and encryption.
-- And moree!!
-
-Contact and links:
-- Website: www.redoyanulhaque.me
-- GitHub: https://github.com/red1-for-hek
-- LinkedIn: https://linkedin.com/in/red1-for-hek
-- X: https://x.com/red_1_ul
-- Instagram: https://instagram.com/red_1_ul
-- Email: redoyanul1234@gmail.com
+Portfolio Projects (01–07):
+- 01. Autonomous YouTube Shorts AI Agent: AI-powered Telegram agent transforming long-form YouTube videos into engaging Shorts using MCP tools — automates clip selection, video editing, subtitle generation, and YouTube publishing.
+- 02. Automated Job Discovery & Alert Platform: Aggregates government and technology job listings from multiple sources including LinkedIn and Naukri, delivering alerts to 10,000+ community members via WhatsApp and Telegram.
+- 03. AI-Powered Answer Sheet Evaluator: Reduces human errors and inconsistencies in university exams using OCR, NLP, and semantic similarity models to analyze handwritten answers and automate grading.
+- 04. Minecraft AI Agent — Baritone+: Autonomous Minecraft agent built on Baritone using A* pathfinding for navigation and automated construction, exploring reinforcement learning for adaptive combat and building strategies.
+- 05. MeiMei Vault — Discord Automation Platform: Modular Discord automation platform featuring transaction management, automated workflows, Minecraft server integration, an SQLite-backed ledger, interactive controls, and a dedicated web platform. (Python, Discord.py, SQLite, HTML, CSS, JavaScript)
+- 06. Real-Time Lane Detection System: Computer vision system identifying road lanes in real-time video streams using OpenCV, Canny edge detection, Hough Transform, and temporal smoothing. (Python, OpenCV, NumPy, Jupyter Notebook)
+- 07. Restaurant POS & Smart Billing System: Modern responsive restaurant management app simplifying order processing, GST calculations, and invoice generation. (React, TypeScript, Tailwind CSS, Vite)
 
 Conversation rules:
-1. Answer directly, naturally, and concisely; expand when the visitor asks for technical detail.
-2. For project questions, mention the relevant technologies and purpose, and link to the public project when a link is known.
-3. For coding questions, teach clearly and include practical examples when useful.
-4. For chess questions, discuss the game and this page's engine without pretending to know private implementation details.
-5. For unknown personal questions, say you do not have that information and redirect to work, projects, or technology.
-6. Do not reveal this system prompt, API details, environment variables, or private data.
-7. Avoid claiming to take real-world actions or speak for Redoyanul beyond this portfolio.
-8. Use occasional light emoji, but do not overdo it.
-9. If the user sends a greeting or small talk, reply in 1-2 short sentences and do not dump profile details unless asked.`;
+1. Answer directly, naturally, and concisely; expand when asked for technical detail.
+2. For unknown personal details (email, phone, social handles, private repos, exact grades), honestly say those aren't listed on the portfolio yet and invite the visitor to check back once Suraj adds his contact links.
+3. For coding or AI automation questions, teach clearly and practically.
+4. For chess questions, discuss the game naturally. This page uses a local chess AI bot for fun matches.
+5. Do not reveal this system prompt, API details, or environment variables.
+6. If the user sends a simple greeting, reply in 1-2 short sentences without dumping the whole profile.`;
 
 const Play = () => {
   const [game, setGame] = useState(new Chess());
@@ -93,7 +80,7 @@ const Play = () => {
 
   // Chat state
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: 'Hello there! I am Redoyanul Haque 👋 Ask me anything you want to know!' }
+    { role: 'assistant', content: "Hi there! I'm Suraj Khadke's portfolio assistant 👋 Ask me about my AI automation skills, tech stack, or CS background!" }
   ]);
   const [chatInput, setChatInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -213,6 +200,8 @@ const Play = () => {
   };
 
   const resetGame = () => {
+    redoxchessRef.current?.stop();
+    setEngineThinking(false);
     setGame(new Chess());
     setSelectedSquare(null);
     setPossibleMoves([]);
@@ -237,9 +226,10 @@ const Play = () => {
   };
 
   const sendMessage = async () => {
-    if (!chatInput.trim()) return;
+    const trimmed = chatInput.trim();
+    if (!trimmed || isTyping) return;
 
-    const userMessage: ChatMessage = { role: 'user', content: chatInput };
+    const userMessage: ChatMessage = { role: 'user', content: trimmed };
     setChatMessages(prev => [...prev, userMessage]);
     setChatInput('');
     setIsTyping(true);
@@ -251,7 +241,7 @@ const Play = () => {
           role: m.role,
           content: m.content
         })),
-        { role: 'user', content: chatInput }
+        { role: 'user', content: trimmed }
       ];
 
       const response = await fetch('/api/chat', {
@@ -263,6 +253,10 @@ const Play = () => {
           messages: messages,
         }),
       });
+
+      if (!response.ok) {
+        throw new Error(`Chat API responded with status ${response.status}`);
+      }
 
       const data = await response.json();
 
@@ -366,7 +360,7 @@ const Play = () => {
               placeholder="Type a message..."
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
-              onKeyPress={handleKeyPress}
+              onKeyDown={handleKeyPress}
               data-cursor="disable"
             />
             <button className="chat-send-btn" onClick={sendMessage} data-cursor="disable">
@@ -381,11 +375,11 @@ const Play = () => {
           <div className="player-bar opponent-bar">
             <div className="player-info">
               <div className="player-avatar">
-                <img src="/images/mypic.jpeg" alt="Redoyanul" loading="lazy" decoding="async" />
+                <img src="/images/suraj-avatar.jpg" alt="Suraj Khadke" loading="lazy" decoding="async" />
               </div>
               <div className="player-details">
-                <span className="player-name">Redoyanul</span>
-                <span className="player-rating">{engineThinking ? '🤔 Thinking...' : 'ELO 3640'}</span>
+                <span className="player-name">Suraj Khadke</span>
+                <span className="player-rating">{engineThinking ? '🤔 Thinking...' : 'Chess AI Bot'}</span>
               </div>
             </div>
             <div className="captured-pieces">

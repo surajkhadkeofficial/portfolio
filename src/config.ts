@@ -1,192 +1,235 @@
 export const config = {
     developer: {
-        name: "Redoyanul",
-        fullName: "Redoyanul Haque",
-        title: "AI & Full-Stack Developer",
-        description: "AI & Full-Stack Developer building intelligent systems and modern web applications. Passionate about machine learning, deep learning, and creating next-gen autonomous agents."
+        name: "Suraj",
+        fullName: "Suraj Khadke",
+        title: "Student | AI/ML Engineer | Developer | Entrepreneur",
+        roles: {
+            primary: "AI/ML Engineer",
+            primaryAlt: "Developer",
+            secondary: "Student",
+            secondaryAlt: "Entrepreneur"
+        },
+        description: "21-year-old Computer Science student at Swami Ramanand Teerth Marathwada University building with AI Automations, Claude, Codex, Antigravity, Python, C, Java, and AI/ML fundamentals."
     },
     social: {
-        github: "red1-for-hek",
-        email: "redoyanul1234@gmail.com",
-        location: "Bangladesh"
+        github: "",
+        email: "",
+        location: "Maharashtra, India",
+        education: "Swami Ramanand Teerth Marathwada University"
     },
     about: {
         title: "About Me",
-        description: "I am a self-taught AI & Full-Stack Developer from Bangladesh. I build intelligent systems, chatbots, and modern web applications. My expertise includes Machine Learning, Deep Learning, NLP, and Full-Stack Web Development with React, Node.js, and Python. Currently building next-gen AI Agents and JARVIS-like Personal Assistants. I have a competitive programming mindset and a deep passion for automation. Code is poetry, AI is the canvas."
+        paragraphs: [
+            "I’m Suraj Khadke, a Computer Science student at Swami Ramanand Teerth Marathwada University, passionate about Software Engineering, Artificial Intelligence, Machine Learning, and Intelligent Automation.",
+            "I have a strong foundation in core computer science concepts, including Data Structures and Algorithms, OOP, and DBMS, with hands-on experience in Python, C, C++, Java, and SQL. My current focus is on building AI agents, automating workflows, and developing applications using LLMs, API integrations, Claude Code, OpenAI Codex, and Google Antigravity.",
+            "I enjoy turning ideas into practical solutions, exploring emerging technologies, and collaborating on meaningful projects. I’m open to internships and opportunities to grow as a Software Engineer and AI Developer."
+        ],
+        highlights: [
+            "AI Agents",
+            "Workflow Automation",
+            "Claude Code",
+            "OpenAI Codex",
+            "Google Antigravity",
+            "LLMs & APIs",
+            "Python",
+            "C / C++",
+            "Java",
+            "SQL",
+            "DSA",
+            "OOP & DBMS"
+        ]
     },
     experiences: [
         {
-            position: "Learning Something New",
-            company: "Self-Development",
-            period: "2025 - Present",
-            location: "Bangladesh",
-            description: "Continuously exploring emerging technologies, researching advanced AI systems, and pushing the boundaries of what's possible in tech.",
+            position: "AI Automation & Agentic Dev",
+            company: "Current Focus",
+            period: "NOW",
+            location: "Maharashtra, India",
+            description: "Building practical AI automations and agentic engineering workflows using Claude, Codex, and Antigravity to plan, ship, and iterate on real-world software faster.",
             responsibilities: [
-                "Researching cutting-edge AI and ML technologies",
-                "Experimenting with new frameworks and tools",
-                "Contributing to open-source projects",
-                "Building innovative personal projects"
+                "Designing AI-driven workflow automations and multi-step pipelines",
+                "Working with Claude, Codex, and Antigravity for agentic development",
+                "Prompt engineering and LLM-assisted software delivery",
+                "Turning product ideas into usable prototypes quickly"
             ],
-            technologies: ["Research", "Innovation", "Open Source", "New Tech"]
+            technologies: ["AI Automations", "Claude", "Codex", "Antigravity", "AI Agents", "LLMs"]
         },
         {
-            position: "AI Engineer",
-            company: "Freelance & Projects",
-            period: "2025",
-            location: "Bangladesh",
-            description: "Developing intelligent AI systems, chatbots, and machine learning solutions. Building next-gen conversational AI agents and JARVIS-like personal assistants.",
+            position: "AI & Machine Learning",
+            company: "Independent Learning & Builds",
+            period: "AI/ML",
+            location: "Maharashtra, India",
+            description: "Developing a solid foundation in AI and Machine Learning fundamentals, pairing Python with modern AI tools to experiment with intelligent, user-friendly applications.",
             responsibilities: [
-                "Building AI-powered chatbots and conversational agents",
-                "Developing machine learning models with TensorFlow and PyTorch",
-                "Working with LLMs and transformer architectures",
-                "Creating autonomous AI systems and automation tools"
+                "Studying core AI and Machine Learning fundamentals",
+                "Experimenting with ML models and Python workflows",
+                "Applying AI tools to practical problem-solving",
+                "Exploring intelligent application design"
             ],
-            technologies: ["Python", "TensorFlow", "PyTorch", "LLMs", "NLP", "AI Agents"]
+            technologies: ["Python", "Machine Learning", "AI Fundamentals", "LLMs"]
         },
         {
-            position: "Full-Stack Developer",
-            company: "Freelance & Projects",
-            period: "2024",
-            location: "Bangladesh",
-            description: "Built complete web applications from frontend to backend. Developed responsive UIs, RESTful APIs, and database solutions for various clients and projects.",
+            position: "Backend & Software Development",
+            company: "Project Builder",
+            period: "BUILD",
+            location: "Maharashtra, India",
+            description: "Turning ideas into real projects—coding clean backend systems, working effectively in teams, solving tricky engineering problems, and learning from experienced engineers.",
             responsibilities: [
-                "Developing full-stack web applications using React and Node.js",
-                "Building RESTful APIs and integrating databases",
-                "Creating responsive and interactive user interfaces",
-                "Deploying and maintaining web applications"
+                "Building sleek backend systems and API-driven logic",
+                "Collaborating in team settings to ship features",
+                "Debugging and solving algorithmic challenges",
+                "Continuously improving code quality and architecture"
             ],
-            technologies: ["React", "Node.js", "MongoDB", "Express", "Next.js", "TypeScript"]
+            technologies: ["Python", "Java", "C", "Backend Systems", "REST APIs", "Git"]
         },
         {
-            position: "Python Developer",
-            company: "Self-Taught & Projects",
-            period: "2023",
-            location: "Bangladesh",
-            description: "Dove deep into Python programming, building automation scripts, bots, and mastering the fundamentals of software development and problem-solving.",
+            position: "Computer Science",
+            company: "Swami Ramanand Teerth Marathwada University",
+            period: "EDU",
+            location: "Maharashtra, India",
+            description: "Pursuing Computer Science studies with a strong academic base in C, Python, and Java alongside algorithms, discrete mathematics, and data structures.",
             responsibilities: [
-                "Learning Python programming and core concepts",
-                "Building automation scripts and Discord bots",
-                "Exploring data structures and algorithms",
-                "Participating in competitive programming"
+                "Mastering core languages: C, Python, and Java",
+                "Building strong fundamentals in Data Structures & Algorithms",
+                "Studying Discrete Mathematics and computational thinking",
+                "Connecting classroom theory with AI and software projects"
             ],
-            technologies: ["Python", "Automation", "Scripting", "Discord.py", "Problem Solving"]
+            technologies: ["C", "Python", "Java", "DSA", "Algorithms", "Discrete Math"]
         },
         {
-            position: "Graphic Designer",
-            company: "Freelance",
-            period: "2022",
-            location: "Bangladesh",
-            description: "Started my creative journey as a graphic designer, creating logos, banners, and visual content. This sparked my passion for technology and digital creation.",
+            position: "Entrepreneurial Vision",
+            company: "Student • Developer • Entrepreneur",
+            period: "VISION",
+            location: "Maharashtra, India",
+            description: "Combining engineering fundamentals with an entrepreneurial mindset to create smart, user-friendly apps and explore high-impact AI products and collaborations.",
             responsibilities: [
-                "Designing logos and brand identity materials",
-                "Creating social media graphics and banners",
-                "Working with clients on creative projects",
-                "Learning design principles and visual aesthetics"
+                "Approaching technical builds with user and product value in mind",
+                "Exploring opportunities at the intersection of AI and automation",
+                "Connecting with builders and experienced engineers",
+                "Aiming to build impactful, scalable software products"
             ],
-            technologies: ["Photoshop", "Illustrator", "Canva", "Figma", "Visual Design"]
-        },
-        {
-            position: "Microsoft Office",
-            company: "Begin Learning",
-            period: "2021",
-            location: "Bangladesh",
-            description: "Started my journey into the digital world by learning Microsoft Office tools. This foundational step introduced me to computers and sparked my curiosity for technology.",
-            responsibilities: [
-                "Learning Microsoft Word, Excel, and PowerPoint",
-                "Creating documents and presentations",
-                "Understanding basic computer operations",
-                "Building foundational digital skills"
-            ],
-            technologies: ["MS Word", "MS Excel", "MS PowerPoint", "Computer Basics"]
+            technologies: ["Product Thinking", "Innovation", "AI Automation", "Collaboration"]
         }
     ],
     projects: [
         {
             id: 1,
-            title: "Drishti",
-            category: "AI / LLM",
-            technologies: "Python, PyTorch, Transformers, FastAPI, React, MongoDB",
-            image: "/images/Drishti.webp",
-            description: "Bangladesh's first intelligent advanced AI chatbot powered by a custom Large Language Model. Features natural language understanding, contextual conversations, and multilingual support including Bengali.",
-            link: "https://huggingface.co/red1-for-hek/drishti-ilm-x1"
+            title: "Autonomous YouTube Shorts AI Agent",
+            category: "AI Agent / Automation",
+            technologies: "AI Agents, MCP Tools, Telegram Bot, Python, Video Automation, YouTube API",
+            highlights: "Autonomous agents, MCP tooling, automated editing, subtitles and end-to-end publishing.",
+            image: "/images/projects/youtube-shorts-agent.svg",
+            description: "An AI-powered Telegram agent that transforms long-form YouTube videos into engaging Shorts using MCP tools. Automates clip selection, video editing, subtitle generation and YouTube publishing.",
+            link: ""
         },
         {
             id: 2,
-            title: "VoteChain",
-            category: "Blockchain",
-            technologies: "Solidity, Web3.js, React, Ethereum, IPFS, MetaMask, Node.js",
-            image: "/images/VoteChain.webp",
-            description: "A decentralized election system built on blockchain technology ensuring transparent, tamper-proof, and verifiable voting. Features smart contracts for vote integrity and real-time result tracking.",
-            link: "https://github.com/red1-for-hek/smart-election-by-blockchain"
+            title: "Automated Job Discovery & Alert Platform",
+            category: "Automation / Community",
+            technologies: "Python, Web Scraping, Automation, WhatsApp, Telegram, APIs",
+            highlights: "Multi-source aggregation, automated alerts and scaling delivery to 10,000+ members.",
+            image: "/images/projects/job-discovery-platform.svg",
+            description: "An automated job aggregation system that collects government and technology job listings from multiple sources, including LinkedIn and Naukri. Delivers opportunities to a community of 10,000+ members through WhatsApp and Telegram.",
+            link: ""
+        },
+        {
+            id: 3,
+            title: "AI-Powered Answer Sheet Evaluator",
+            category: "AI / NLP & OCR",
+            technologies: "Python, OCR, NLP, Semantic Similarity, Machine Learning",
+            highlights: "Handwritten text recognition, semantic grading, evaluation consistency and exam automation.",
+            image: "/images/projects/answer-sheet-evaluator.svg",
+            description: "An intelligent evaluation system designed to reduce human errors and inconsistencies in university examinations. Uses OCR, NLP and semantic similarity models to analyze handwritten answers and automate grading.",
+            link: ""
         },
         {
             id: 4,
-            title: "Flood Spaces 2.0",
-            category: "AI / ML",
-            technologies: "Python, TensorFlow, Pandas, React, FastAPI, GIS",
-            image: "/images/FloodSpaces.webp",
-            description: "Predicts flood risks across Bangladesh up to one month in advance and sends early alerts to help people prepare.",
-            link: "https://github.com/red1-for-hek/Flood-Spaces-2.0"
+            title: "Minecraft AI Agent — Baritone+",
+            category: "AI Agent / Pathfinding",
+            technologies: "Java, Baritone, A* Pathfinding, Reinforcement Learning, AI Agents",
+            highlights: "Autonomous navigation, automated construction, pathfinding algorithms and adaptive RL.",
+            image: "/images/projects/minecraft-baritone-plus.svg",
+            description: "An autonomous Minecraft agent built on Baritone, using A* pathfinding for intelligent navigation and automated construction. Explores reinforcement learning for adaptive combat and building strategies.",
+            link: ""
         },
         {
             id: 5,
-            title: "Phoenix 3.0",
-            category: "AI Assistant",
-            technologies: "Python, Speech Recognition, PyAutoGUI, OpenAI API, Tkinter",
-            image: "/images/Phoenix3.0.webp",
-            description: "A JARVIS-inspired personal AI desktop assistant. Controls system functions, manages tasks, answers queries, automates workflows, and provides voice-activated computing experience.",
-            link: "https://github.com/red1-for-hek/phoenix3.0"
+            title: "MeiMei Vault — Discord Automation Platform",
+            category: "Backend & Automation",
+            technologies: "Python, Discord.py, SQLite, HTML, CSS, JavaScript",
+            highlights: "Backend engineering, database management, event-driven architecture and system integration.",
+            image: "/images/projects/discord-platform.jpg",
+            description: "A modular Discord automation platform featuring transaction management, automated workflows and Minecraft server integration. Includes an SQLite-backed ledger, interactive controls and a dedicated web platform.",
+            link: ""
         },
         {
             id: 6,
-            title: "RedxChess",
-            category: "AI / Game Engine",
-            technologies: "Python, C++, Neural Networks, Bitboards, UCI Protocol",
-            image: "/images/RedxChess.webp",
-            description: "A high-performance chess engine rated 3640 ELO. Features advanced search algorithms, neural network evaluation, and optimized bitboard representation for lightning-fast move generation.",
-            link: "/play"
+            title: "Real-Time Lane Detection System",
+            category: "Computer Vision / AI",
+            technologies: "Python, OpenCV, NumPy, Jupyter Notebook",
+            highlights: "Computer vision, image processing, mathematical algorithms and real-time video analysis.",
+            image: "/images/projects/lane-detection.jpg",
+            description: "A computer vision system that identifies road lanes in real-time video streams using OpenCV. Implements Canny edge detection, Hough Transform and temporal smoothing for stable lane tracking.",
+            link: ""
         },
         {
             id: 7,
-            title: "Prodesk",
-            category: "E-commerce",
-            technologies: "React, Node.js, MongoDB, Express, Stripe",
-            image: "/images/Prodesk.webp",
-            description: "A complete e-commerce platform with secure checkout and smooth product browsing.",
-            link: "https://github.com/red1-for-hek/prodesk"
-        },
-        {
-            id: 8,
-            title: "HekTools",
-            category: "Security / Android",
-            technologies: "Kotlin, Android SDK, Firebase, Python, Encryption",
-            image: "/images/hektools.webp",
-            description: "An advanced Android monitoring and security research tool. Features remote device management, activity logging, and encrypted data transmission for security testing purposes.",
+            title: "Restaurant POS & Smart Billing System",
+            category: "Full-Stack / Commercial App",
+            technologies: "React, TypeScript, Tailwind CSS, Vite",
+            highlights: "Frontend engineering, business logic, UI/UX and commercial software development.",
+            image: "/images/projects/restaurant-pos.jpg",
+            description: "A modern restaurant management application that simplifies order processing, GST calculations and invoice generation. Built with React and TypeScript featuring a responsive, user-friendly interface.",
             link: ""
         }
     ],
+    // Add your real links below when ready (empty strings are safely hidden in the UI).
     contact: {
-        email: "redoyanul1234@gmail.com",
-        github: "https://github.com/red1-for-hek",
-        linkedin: "https://linkedin.com/in/red1-for-hek",
-        twitter: "https://x.com/red_1_ul",
-        facebook: "https://www.facebook.com/redoyanulhaque.hacker.official",
-        instagram: "https://www.instagram.com/red_1_ul"
+        email: "",
+        github: "",
+        linkedin: "",
+        twitter: "",
+        facebook: "",
+        instagram: "",
+        resume: ""
     },
     skills: {
         develop: {
-            title: "AI DEVELOPER",
-            description: "Building intelligent systems & AI solutions",
-            details: "Developing AI agents, chatbots, and machine learning models using Python, TensorFlow, and PyTorch. Specializing in LLMs, NLP, deep learning, and autonomous systems.",
-            tools: ["Python", "TensorFlow", "PyTorch", "OpenCV", "Scikit-learn", "LLMs", "NLP", "Deep Learning", "Chatbots", "AI Agents"]
+            title: "AI & AUTOMATION",
+            description: "AI agents, MCP, NLP/OCR & computer vision",
+            details: "Building autonomous AI agents, MCP-powered workflows, OCR/NLP evaluators, reinforcement-learning pathfinders, and OpenCV vision pipelines using Claude Code, OpenAI Codex, and Google Antigravity.",
+            tools: [
+                "AI Automations",
+                "Claude Code",
+                "OpenAI Codex",
+                "Google Antigravity",
+                "AI Agents",
+                "MCP Tools",
+                "LLMs & APIs",
+                "OCR & NLP",
+                "OpenCV",
+                "NumPy",
+                "RL & A*"
+            ]
         },
         design: {
-            title: "FULL-STACK",
-            description: "Modern web development & scalable applications",
-            details: "Building responsive and performant web applications using React, Next.js, Node.js, and databases. Creating seamless user experiences with modern UI/UX principles.",
-            tools: ["React", "Next.js", "Node.js", "TypeScript", "MongoDB", "PostgreSQL", "TailwindCSS", "REST APIs", "Docker", "Git"]
+            title: "FULL-STACK & CS",
+            description: "Bots, web apps, databases & core CS",
+            details: "Engineering Discord/Telegram automation platforms, SQLite/SQL ledgers, and responsive React + TypeScript web apps grounded in DSA, OOP, DBMS, Python, C, C++, and Java.",
+            tools: [
+                "Python",
+                "C / C++",
+                "Java",
+                "SQL / SQLite",
+                "Discord.py",
+                "Telegram Bots",
+                "React",
+                "TypeScript",
+                "Tailwind CSS",
+                "Vite",
+                "DSA",
+                "OOP & DBMS"
+            ]
         }
     }
 };
-
-

@@ -1,8 +1,10 @@
 import {
   createContext,
   PropsWithChildren,
+  useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
 } from "react";
 import Loading from "../components/Loading";
@@ -21,36 +23,48 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
     if (window.innerWidth <= 1024) return false;
     return true;
   });
-  const [loading, setLoading] = useState(0);
+  const [loading, setLoadingState] = useState(0);
 
-  const value = {
-    isLoading,
-    setIsLoading,
-    setLoading: (percent: number) => setLoading((current) => Math.max(current, percent)),
-  };
+  const setLoading = useCallback((percent: number) => {
+    setLoadingState((current) => Math.max(current, percent));
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      isLoading,
+      setIsLoading,
+      setLoading,
+    }),
+    [isLoading, setLoading]
+  );
+
   useEffect(() => {
-    // Auto-start animations on mobile since there's no 3D model
-    if (window.innerWidth <= 1024) {
-      import("../components/utils/initialFX").then((module) => {
-        if (module.initialFX) {
-          setTimeout(() => {
-            module.initialFX();
-          }, 100);
-        }
-      });
-    }
+    if (window.innerWidth > 1024) return;
+    let cancelled = false;
+    let timer: number | undefined;
+    import("../components/utils/initialFX").then((module) => {
+      if (!cancelled && module.initialFX) {
+        timer = window.setTimeout(() => {
+          if (!cancelled) module.initialFX();
+        }, 100);
+      }
+    });
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, []);
 
   // The 3D scene is optional. If WebGL, a model, or a chunk fails to load,
   // finish the loader anyway rather than leaving the site inaccessible.
   useEffect(() => {
     if (!isLoading) return;
-    const timeout = window.setTimeout(() => setLoading(100), 8000);
+    const timeout = window.setTimeout(() => setLoadingState(100), 8000);
     return () => window.clearTimeout(timeout);
   }, [isLoading]);
 
   return (
-    <LoadingContext.Provider value={value as LoadingType}>
+    <LoadingContext.Provider value={value}>
       {isLoading && <Loading percent={loading} />}
       <main className="main-body">{children}</main>
     </LoadingContext.Provider>

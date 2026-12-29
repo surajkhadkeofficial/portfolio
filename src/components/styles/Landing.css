@@ -128,14 +128,15 @@
     display: block;
     position: relative !important;
     width: 100%;
-    max-width: 380px;
+    max-width: 340px;
     margin: 0 auto;
     z-index: 1;
     order: 2;
     /* Second: Photo */
-    /* Add fade mask to bottom */
-    -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(194, 164, 255, 0.35);
+    box-shadow: 0 20px 50px rgba(194, 164, 255, 0.22);
     pointer-events: none;
     transform: none !important;
   }
@@ -143,8 +144,9 @@
   .mobile-photo img {
     width: 100%;
     height: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 0 40px rgba(194, 164, 255, 0.4));
+    display: block;
+    object-fit: cover;
+    filter: contrast(1.03) saturate(1.04);
   }
 }
 
@@ -356,26 +358,28 @@
 }
 
 .landing-info h3 {
-  font-size: 22px;
-  letter-spacing: 2px;
-  font-weight: 300;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+  font-weight: 400;
   color: var(--accentColor);
-  margin: 0;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .landing-info h2 {
   margin: 0;
-  margin-top: -20px;
-  margin-left: 20px;
+  margin-top: -6px;
+  margin-left: 0;
   font-family: "Geist", sans-serif;
   font-weight: 600;
-  font-size: 28px;
-  line-height: 40px;
+  font-size: 24px;
+  line-height: 1.15;
   position: relative;
   display: flex;
   flex-wrap: nowrap;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   white-space: nowrap;
 }
 
@@ -391,13 +395,13 @@
 
 h2.landing-info-h2 {
   color: #c481ff;
-  font-size: 36px;
-  width: 150%;
+  font-size: 30px;
+  width: auto;
   margin: 0;
   font-family: "Geist", sans-serif;
   font-weight: 600;
   position: relative;
-  margin-left: -5px;
+  margin-left: 0;
 }
 
 .landing-h2-2 {
@@ -407,16 +411,7 @@ h2.landing-info-h2 {
 }
 
 .landing-info-h2::after {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 120%;
-  z-index: 3;
-  background-image: linear-gradient(0deg,
-      var(--backgroundColor) 40%,
-      rgba(0, 0, 0, 0) 110%);
-  top: 0;
-  left: 0;
+  display: none;
 }
 
 @media screen and (min-width: 500px) {
@@ -495,7 +490,7 @@ h2.landing-info-h2 {
   .landing-intro {
     top: 40%;
     left: auto;
-    right: 66%;
+    right: 64%;
     transform: translate(0%, -50%);
   }
 
@@ -506,7 +501,26 @@ h2.landing-info-h2 {
     text-align: left;
     transform: translate(0%, -50%);
     right: auto;
-    left: 66%;
+    left: 63%;
+    max-width: 35%;
+  }
+
+  .landing-info h3 {
+    font-size: clamp(12px, 1.05vw, 17px);
+    letter-spacing: 1.4px;
+    margin-bottom: 10px;
+    white-space: normal;
+  }
+
+  .landing-info h2 {
+    font-size: clamp(22px, 2.3vw, 40px);
+    line-height: 1.15;
+    margin-top: -2px;
+  }
+
+  h2.landing-info-h2 {
+    font-size: clamp(26px, 2.7vw, 48px);
+    line-height: 1.15;
   }
 }
 
@@ -514,7 +528,7 @@ h2.landing-info-h2 {
   .landing-intro {
     top: 40%;
     left: auto;
-    right: 70%;
+    right: 67%;
     transform: translate(0%, -50%);
   }
 
@@ -525,30 +539,31 @@ h2.landing-info-h2 {
     text-align: left;
     transform: translate(0%, -50%);
     right: auto;
-    left: 70%;
+    left: 65%;
+    max-width: 34%;
   }
 }
 
 @media screen and (min-width: 1600px) {
   .landing-intro h2 {
-    font-size: 35px;
+    font-size: 32px;
   }
 
   .landing-intro h1 {
-    font-size: 60px;
-    line-height: 55px;
+    font-size: 56px;
+    line-height: 54px;
   }
 
   .landing-info h3 {
-    font-size: 35px;
+    font-size: 18px;
   }
 
   .landing-info h2 {
-    font-size: 65px;
-    line-height: 62px;
+    font-size: 46px;
+    line-height: 1.14;
   }
 
   h2.landing-info-h2 {
-    font-size: 75px;
+    font-size: 54px;
   }
 }
