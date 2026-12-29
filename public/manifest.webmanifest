@@ -1,0 +1,17 @@
+{
+  "name": "Suraj Khadke — Portfolio",
+  "short_name": "Suraj Khadke",
+  "description": "Student, Developer, and Entrepreneur — Applied AI, Automation & Software Engineering.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b080c",
+  "theme_color": "#0b080c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

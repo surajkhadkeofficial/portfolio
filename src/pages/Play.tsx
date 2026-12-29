@@ -78,6 +78,8 @@ Conversation rules:
 
 const Play = () => {
   const [game, setGame] = useState(new Chess());
+  const gameRef = useRef(game);
+  gameRef.current = game;
   const [selectedSquare, setSelectedSquare] = useState<Square | null>(null);
   const [possibleMoves, setPossibleMoves] = useState<Square[]>([]);
   const [moveHistory, setMoveHistory] = useState<MoveHistory[]>([]);
@@ -120,87 +122,48 @@ const Play = () => {
   }, [game, updateGameStatus]);
 
   useEffect(() => {
-    const initEngine = async () => {
-      redoxchessRef.current = new RedoxChessEngine();
-      await redoxchessRef.current.init();
-    };
-    initEngine();
+    let active = true;
+    const engine = new RedoxChessEngine();
+    redoxchessRef.current = engine;
+    engine.init().catch((err) => {
+      if (active) {
+        console.error("Failed to initialize chess engine:", err);
+      }
+    });
     return () => {
-      redoxchessRef.current?.quit();
+      active = false;
+      engine.quit();
+      redoxchessRef.current = null;
     };
   }, []);
 
-  useEffect(() => {
-    if (game.turn() === 'b' && !game.isGameOver() && redoxchessRef.current) {
-      setEngineThinking(true);
-      redoxchessRef.current.setPosition(game.fen());
-      redoxchessRef.current.getBestMove((move) => {
-        const from = move.substring(0, 2) as Square;
-        const to = move.substring(2, 4) as Square;
-        makeMove(from, to);
-        setEngineThinking(false);
-      }, 12);
-    }
-  }, [game]);
-
-  const getPieceAt = (square: Square): { type: PieceSymbol; color: Color } | null => {
-    return game.get(square) || null;
-  };
-
-  const handleSquareClick = (square: Square) => {
-    if (engineThinking || game.turn() !== 'w') return;
-    const piece = getPieceAt(square);
-
-    // If a piece is already selected
-    if (selectedSquare) {
-      // Try to make a move
-      if (possibleMoves.includes(square)) {
-        makeMove(selectedSquare, square);
-      } else if (piece && piece.color === game.turn()) {
-        // Select a different piece of the same color
-        setSelectedSquare(square);
-        const moves = game.moves({ square, verbose: true });
-        setPossibleMoves(moves.map(m => m.to as Square));
-      } else {
-        // Deselect
-        setSelectedSquare(null);
-        setPossibleMoves([]);
-      }
-    } else {
-      // Select a piece if it's the current player's turn
-      if (piece && piece.color === game.turn()) {
-        setSelectedSquare(square);
-        const moves = game.moves({ square, verbose: true });
-        setPossibleMoves(moves.map(m => m.to as Square));
-      }
-    }
-  };
-
-  const makeMove = (from: Square, to: Square) => {
+  const makeMove = useCallback((from: Square, to: Square) => {
     try {
-      const gameCopy = new Chess(game.fen());
-      const move = gameCopy.move({ from, to, promotion: 'q' }); // Auto-promote to queen
+      const gameCopy = new Chess(gameRef.current.fen());
+      const move = gameCopy.move({ from, to, promotion: "q" });
 
       if (move) {
-        // Update captured pieces
         if (move.captured) {
-          if (move.color === 'w') {
-            setCapturedBlack(prev => [...prev, move.captured!]);
+          if (move.color === "w") {
+            setCapturedBlack((prev) => [...prev, move.captured!]);
           } else {
-            setCapturedWhite(prev => [...prev, move.captured!]);
+            setCapturedWhite((prev) => [...prev, move.captured!]);
           }
         }
 
-        // Update move history
-        setMoveHistory(prev => [...prev, {
-          from: move.from,
-          to: move.to,
-          piece: move.piece,
-          captured: move.captured,
-          san: move.san
-        }]);
+        setMoveHistory((prev) => [
+          ...prev,
+          {
+            from: move.from,
+            to: move.to,
+            piece: move.piece,
+            captured: move.captured,
+            san: move.san,
+          },
+        ]);
 
-        setLastMove({ from: from, to: to });
+        setLastMove({ from, to });
+        gameRef.current = gameCopy;
         setGame(gameCopy);
         setSelectedSquare(null);
         setPossibleMoves([]);
@@ -208,6 +171,46 @@ const Play = () => {
     } catch {
       setSelectedSquare(null);
       setPossibleMoves([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    const engine = redoxchessRef.current;
+    if (game.turn() === "b" && !game.isGameOver() && engine?.isReady) {
+      setEngineThinking(true);
+      engine.setPosition(game.fen());
+      engine.getBestMove((move) => {
+        const from = move.substring(0, 2) as Square;
+        const to = move.substring(2, 4) as Square;
+        makeMove(from, to);
+        setEngineThinking(false);
+      }, 12);
+    }
+  }, [game, makeMove]);
+
+  const getPieceAt = (square: Square): { type: PieceSymbol; color: Color } | null => {
+    return game.get(square) || null;
+  };
+
+  const handleSquareClick = (square: Square) => {
+    if (engineThinking || game.turn() !== "w") return;
+    const piece = getPieceAt(square);
+
+    if (selectedSquare) {
+      if (possibleMoves.includes(square)) {
+        makeMove(selectedSquare, square);
+      } else if (piece && piece.color === game.turn()) {
+        setSelectedSquare(square);
+        const moves = game.moves({ square, verbose: true });
+        setPossibleMoves(moves.map((m) => m.to as Square));
+      } else {
+        setSelectedSquare(null);
+        setPossibleMoves([]);
+      }
+    } else if (piece && piece.color === game.turn()) {
+      setSelectedSquare(square);
+      const moves = game.moves({ square, verbose: true });
+      setPossibleMoves(moves.map((m) => m.to as Square));
     }
   };
 
@@ -375,7 +378,13 @@ const Play = () => {
               onKeyDown={handleKeyPress}
               data-cursor="disable"
             />
-            <button className="chat-send-btn" onClick={sendMessage} data-cursor="disable">
+            <button
+              className="chat-send-btn"
+              onClick={sendMessage}
+              disabled={isTyping || !chatInput.trim()}
+              aria-label="Send message"
+              data-cursor="disable"
+            >
               ➤
             </button>
           </div>

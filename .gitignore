@@ -29,3 +29,4 @@ backup/
 redoxchess-engine/
 # Cloudflare Wrangler local state
 .wrangler/
+*.tsbuildinfo

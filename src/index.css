@@ -103,6 +103,12 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
+.route-loading {
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--backgroundColor);
+}
+
 .container-main {
   width: 100%;
   margin: auto;

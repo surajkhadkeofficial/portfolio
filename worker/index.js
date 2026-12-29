@@ -6,7 +6,7 @@ export default {
     async fetch(request, env) {
         const { pathname } = new URL(request.url);
 
-        if (pathname === '/api/chat') {
+        if (pathname === '/api/chat' || pathname === '/api/chat/') {
             return chat({ request, env });
         }
         if (pathname.startsWith('/api/')) {

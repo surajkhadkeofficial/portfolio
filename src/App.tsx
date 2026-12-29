@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import ErrorBoundary from "./components/ErrorBoundary";
 import "./App.css";
 
 const CharacterModel = lazy(() => import("./components/Character"));
@@ -10,45 +11,49 @@ const MyWorks = lazy(() => import("./pages/MyWorks"));
 const Play = lazy(() => import("./pages/Play"));
 import { LoadingProvider } from "./context/LoadingProvider";
 
+const RouteFallback = () => <div className="route-loading" aria-busy="true" />;
+
 const App = () => {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <LoadingProvider>
-              <Suspense>
-                <MainContainer>
-                  <Suspense>
-                    <CharacterModel />
-                  </Suspense>
-                </MainContainer>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <LoadingProvider>
+                <Suspense fallback={<RouteFallback />}>
+                  <MainContainer>
+                    <Suspense fallback={null}>
+                      <CharacterModel />
+                    </Suspense>
+                  </MainContainer>
+                </Suspense>
+              </LoadingProvider>
+            }
+          />
+          <Route
+            path="/myworks"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <MyWorks />
               </Suspense>
-            </LoadingProvider>
-          }
-        />
-        <Route
-          path="/myworks"
-          element={
-            <Suspense fallback={<div>Loading...</div>}>
-              <MyWorks />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/play"
-          element={
-            <Suspense fallback={<div>Loading...</div>}>
-              <Play />
-            </Suspense>
-          }
-        />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-      <Analytics />
-      <SpeedInsights />
-    </BrowserRouter>
+            }
+          />
+          <Route
+            path="/play"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <Play />
+              </Suspense>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+        <Analytics />
+        <SpeedInsights />
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 };
 
