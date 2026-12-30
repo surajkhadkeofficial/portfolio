@@ -1,29 +1,16 @@
 import * as THREE from "three";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { setCharTimeline, setAllTimeline } from "../../utils/GsapScroll";
 
 export default function handleResize(
   renderer: THREE.WebGLRenderer,
   camera: THREE.PerspectiveCamera,
-  canvasDiv: React.RefObject<HTMLDivElement>,
-  character: THREE.Object3D
+  container: HTMLDivElement
 ) {
-  if (!canvasDiv.current) return;
-  const canvas3d = canvasDiv.current.getBoundingClientRect();
-  const width = canvas3d.width;
-  const height = canvas3d.height;
-  if (width === 0 || height === 0) return;
+  const { clientWidth: width, clientHeight: height } = container;
+  if (!width || !height) return;
 
-  renderer.setSize(width, height);
+  const compact = window.matchMedia("(max-width: 1024px), (pointer: coarse)").matches;
+  const pixelRatio = Math.min(window.devicePixelRatio, compact ? 1.5 : 2);
+  renderer.setDrawingBufferSize(width, height, pixelRatio);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
-
-  const workTrigger = ScrollTrigger.getById("work");
-  ScrollTrigger.getAll().forEach((trigger) => {
-    if (trigger !== workTrigger && trigger.vars.trigger !== ".contact-section") {
-      trigger.kill();
-    }
-  });
-  setCharTimeline(character, camera);
-  setAllTimeline();
 }

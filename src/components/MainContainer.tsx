@@ -1,4 +1,4 @@
-import { PropsWithChildren, useEffect, useState } from "react";
+import { PropsWithChildren, useEffect } from "react";
 import CharacterBoundary from "./CharacterBoundary";
 import About from "./About";
 import Career from "./Career";
@@ -14,33 +14,27 @@ import CallToAction from "./CallToAction";
 import setSplitText from "./utils/splitText";
 
 const MainContainer = ({ children }: PropsWithChildren) => {
-  const [isDesktopView, setIsDesktopView] = useState<boolean>(
-    window.innerWidth > 1024
-  );
-
   useEffect(() => {
+    let width = window.innerWidth;
     const resizeHandler = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
       setSplitText();
-      setIsDesktopView(window.innerWidth > 1024);
     };
-    resizeHandler();
+    setSplitText();
     window.addEventListener("resize", resizeHandler);
-    return () => {
-      window.removeEventListener("resize", resizeHandler);
-    };
+    return () => window.removeEventListener("resize", resizeHandler);
   }, []);
-
 
   return (
     <div className="container-main">
       <Cursor />
       <Navbar />
       <SocialIcons />
-      {isDesktopView && (
-        <CharacterBoundary>{children}</CharacterBoundary>
-      )}
       <div className="container-main">
-        <Landing />
+        <Landing>
+          <CharacterBoundary>{children}</CharacterBoundary>
+        </Landing>
         <About />
         <WhatIDo />
         <Career />

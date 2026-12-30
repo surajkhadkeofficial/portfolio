@@ -10,58 +10,32 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Work = () => {
   useEffect(() => {
-    // Disable pinning on mobile to allow scrolling
-    if (window.innerWidth <= 768) return;
+    const media = gsap.matchMedia();
+    media.add("(min-width: 1025px) and (min-height: 601px) and (pointer: fine)", () => {
+      const row = document.querySelector<HTMLElement>(".work-flex");
+      const last = row?.lastElementChild as HTMLElement | null;
+      if (!row || !last) return;
 
-    let translateX: number = 0;
-
-    function setTranslateX() {
-      const box = document.getElementsByClassName("work-box");
-      const workContainer = document.querySelector(".work-container");
-      if (box.length === 0 || !workContainer || !box[0].parentElement) {
-        translateX = 0;
-        return;
-      }
-      const rectLeft = workContainer.getBoundingClientRect().left;
-      const rect = box[0].getBoundingClientRect();
-      const parentWidth = box[0].parentElement.getBoundingClientRect().width;
-      const padding =
-        parseInt(window.getComputedStyle(box[0]).padding) / 2 || 0;
-      translateX = Math.max(
-        0,
-        rect.width * box.length - (rectLeft + parentWidth) + padding
-      );
-    }
-
-    setTranslateX();
-
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".work-section",
-        start: "top top",
-        end: `+=${translateX}`,
-        scrub: 1,
-        pin: true,
-        pinSpacing: true,
-        anticipatePin: 1,
-        id: "work",
-        invalidateOnRefresh: true,
-      },
+      // Measure independently of the current scroll transform.
+      const distance = () =>
+        Math.max(0, last.offsetLeft + last.offsetWidth - row.clientWidth);
+      gsap.to(row, {
+        x: () => -distance(),
+        "--work-travel": () => distance() + "px",
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".work-section",
+          start: "top top",
+          end: () => "+=" + distance(),
+          scrub: 1,
+          pin: true,
+          anticipatePin: 1,
+          id: "work",
+          invalidateOnRefresh: true,
+        },
+      });
     });
-
-    timeline.to(".work-flex", {
-      x: -translateX,
-      ease: "none",
-    });
-
-    // Refresh ScrollTrigger after layout settles
-    ScrollTrigger.refresh();
-
-    // Clean up
-    return () => {
-      timeline.kill();
-      ScrollTrigger.getById("work")?.kill();
-    };
+    return () => media.revert();
   }, []);
   return (
     <div className="work-section" id="work">

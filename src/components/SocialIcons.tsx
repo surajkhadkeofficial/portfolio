@@ -14,7 +14,7 @@ import { config } from "../config";
 const SocialIcons = () => {
   useEffect(() => {
     const social = document.getElementById("social");
-    if (!social) return;
+    if (!social || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
     const cleanups: Array<() => void> = [];
 

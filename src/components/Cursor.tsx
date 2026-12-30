@@ -6,7 +6,7 @@ const Cursor = () => {
   const cursorRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const cursor = cursorRef.current;
-    if (!cursor) return;
+    if (!cursor || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
     let hover = false;
     let rafId = 0;

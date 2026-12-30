@@ -1,7 +1,9 @@
 .loading-screen {
   position: fixed;
   width: 100vw;
-  height: var(--vh);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   /* background-image: linear-gradient(#cbb1ff, #d8c4ff); */
   background-color: #eae5ec;
   z-index: 999999999;

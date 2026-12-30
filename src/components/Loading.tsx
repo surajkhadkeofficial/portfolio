@@ -116,11 +116,6 @@ export const setProgress = (setLoading: (value: number) => void) => {
     }
   }, 100);
 
-  function clear() {
-    clearInterval(interval);
-    setLoading(100);
-  }
-
   function loaded() {
     return new Promise<number>((resolve) => {
       clearInterval(interval);
@@ -135,5 +130,5 @@ export const setProgress = (setLoading: (value: number) => void) => {
       }, 2);
     });
   }
-  return { loaded, percent, clear };
+  return { loaded, cancel: () => clearInterval(interval) };
 };

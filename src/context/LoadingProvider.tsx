@@ -18,11 +18,7 @@ interface LoadingType {
 export const LoadingContext = createContext<LoadingType | null>(null);
 
 export const LoadingProvider = ({ children }: PropsWithChildren) => {
-  const [isLoading, setIsLoading] = useState(() => {
-    // Skip loading on mobile
-    if (window.innerWidth <= 1024) return false;
-    return true;
-  });
+  const [isLoading, setIsLoading] = useState(true);
   const [loading, setLoadingState] = useState(0);
 
   const setLoading = useCallback((percent: number) => {
@@ -37,23 +33,6 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
     }),
     [isLoading, setLoading]
   );
-
-  useEffect(() => {
-    if (window.innerWidth > 1024) return;
-    let cancelled = false;
-    let timer: number | undefined;
-    import("../components/utils/initialFX").then((module) => {
-      if (!cancelled && module.initialFX) {
-        timer = window.setTimeout(() => {
-          if (!cancelled) module.initialFX();
-        }, 100);
-      }
-    });
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
-  }, []);
 
   // The 3D scene is optional. If WebGL, a model, or a chunk fails to load,
   // finish the loader anyway rather than leaving the site inaccessible.

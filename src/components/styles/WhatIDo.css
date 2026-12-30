@@ -453,3 +453,28 @@
     line-height: 6.8rem;
   }
 }
+@media (max-width: 1024px), (pointer: coarse) {
+  .what-box:last-child,
+  .what-box-in {
+    height: auto;
+  }
+
+  .what-box-in {
+    width: 100%;
+  }
+
+  .what-box-in .what-content {
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    padding: 26px 24px 52px;
+  }
+
+  .what-content-in {
+    height: auto;
+  }
+
+  .what-content:not(.what-content-active):not(.what-noTouch) :is(h5, .what-content-flex) {
+    display: none;
+  }
+}
